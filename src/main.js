@@ -70,6 +70,7 @@ const els = {
   modalProdCategory: document.getElementById('modalProdCategory'),
   modalMediaTrigger: document.getElementById('modalMediaTrigger'),
   modalProdImg: document.getElementById('modalProdImg'),
+  modalMediaEmpty: document.getElementById('modalMediaEmpty'),
   modalPhotoThumbs: document.getElementById('modalPhotoThumbs'),
   photoViewer: document.getElementById('photoViewer'),
   viewerTrack: document.getElementById('viewerTrack'),
@@ -295,6 +296,36 @@ function renderModalShippingResults() {
   });
 }
 
+function bindPhotoRetry(img, onPermanentFail) {
+  img.onerror = () => {
+    if (img.dataset.retried === '1') {
+      img.hidden = true;
+      if (typeof onPermanentFail === 'function') onPermanentFail(img);
+      return;
+    }
+    img.dataset.retried = '1';
+    const rawSrc = img.getAttribute('src') || '';
+    const cleanSrc = rawSrc.replace(/([?&])r=\d+(&|$)/, '$1').replace(/[?&]$/, '');
+    const sep = cleanSrc.includes('?') ? '&' : '?';
+    img.src = `${cleanSrc}${sep}r=${Date.now()}`;
+  };
+}
+
+function createPhotoFallbackNode(tagName = 'div') {
+  const el = document.createElement(tagName);
+  el.className = 'card-photo-empty';
+  el.textContent = 'Foto em breve';
+  return el;
+}
+
+function setModalPhotoSrc(src, alt) {
+  delete els.modalProdImg.dataset.retried;
+  els.modalProdImg.hidden = false;
+  els.modalMediaEmpty.hidden = true;
+  els.modalProdImg.alt = alt || '';
+  els.modalProdImg.src = src;
+}
+
 function openProductModal(productId) {
   const prod = state.productsById.get(productId);
   if (!prod) return;
@@ -318,12 +349,9 @@ function openProductModal(productId) {
 
   if (prod.photos && prod.photos.length) {
     const first = prod.photos[0];
-    els.modalProdImg.src = `/api/photos/${first.id}`;
-    els.modalProdImg.alt = first.alt;
-    els.modalProdImg.hidden = false;
+    setModalPhotoSrc(`/api/photos/${first.id}`, first.alt);
   } else {
-    els.modalProdImg.src = '/assets/img/logo-megacenter.webp';
-    els.modalProdImg.alt = prod.name;
+    setModalPhotoSrc('/assets/img/logo-megacenter.webp', prod.name);
   }
 
   els.modalPhotoThumbs.innerHTML = '';
@@ -334,13 +362,19 @@ function openProductModal(productId) {
       btn.type = 'button';
       btn.className = `thumb-btn${idx === 0 ? ' is-active' : ''}`;
       const img = document.createElement('img');
+      if (idx > 0) img.loading = 'lazy';
+      img.decoding = 'async';
+      bindPhotoRetry(img, () => {
+        if (!btn.querySelector('.card-photo-empty')) {
+          btn.appendChild(createPhotoFallbackNode('span'));
+        }
+      });
       img.src = `/api/photos/${ph.id}`;
       img.alt = ph.alt;
       btn.appendChild(img);
       btn.addEventListener('click', () => {
         state.modal.photoIndex = idx;
-        els.modalProdImg.src = `/api/photos/${ph.id}`;
-        els.modalProdImg.alt = ph.alt;
+        setModalPhotoSrc(`/api/photos/${ph.id}`, ph.alt);
         els.modalPhotoThumbs.querySelectorAll('.thumb-btn').forEach((b, i) => {
           b.classList.toggle('is-active', i === idx);
         });
@@ -402,14 +436,20 @@ function openPhotoViewer(startIndex = 0) {
   state.viewer.panY = 0;
 
   els.viewerTrack.innerHTML = '';
-  photos.forEach((ph) => {
+  photos.forEach((ph, idx) => {
     const slide = document.createElement('div');
     slide.className = 'viewer-slide';
     const img = document.createElement('img');
-    img.src = ph.src;
-    img.alt = ph.alt;
     img.className = 'viewer-img';
     img.draggable = false;
+    if (idx !== state.viewer.activeIndex) img.loading = 'lazy';
+    bindPhotoRetry(img, () => {
+      if (!slide.querySelector('.card-photo-empty')) {
+        slide.appendChild(createPhotoFallbackNode('div'));
+      }
+    });
+    img.src = ph.src;
+    img.alt = ph.alt;
     slide.appendChild(img);
     slide.addEventListener('click', (e) => {
       if (e.target === slide) closePhotoViewer();
@@ -469,6 +509,13 @@ function renderCartModal() {
 
     const img = document.createElement('img');
     img.className = 'cart-thumb';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    bindPhotoRetry(img, () => {
+      if (!row.querySelector('.card-photo-empty')) {
+        row.insertBefore(createPhotoFallbackNode('div'), img.nextSibling);
+      }
+    });
     img.src = prod.photos?.length ? `/api/photos/${prod.photos[0].id}` : '/assets/img/logo-megacenter-192.webp';
     img.alt = prod.photos?.length ? prod.photos[0].alt : prod.name;
 
@@ -705,19 +752,20 @@ function renderCatalog() {
       if (prod.photos && prod.photos.length) {
         const ph = prod.photos[0];
         const img = document.createElement('img');
-        img.src = `/api/photos/${ph.id}`;
-        img.alt = ph.alt;
         img.width = ph.width;
         img.height = ph.height;
-        img.loading = 'lazy';
         img.decoding = 'async';
         img.className = 'card-photo';
+        bindPhotoRetry(img, () => {
+          if (!mediaBtn.querySelector('.card-photo-empty')) {
+            mediaBtn.appendChild(createPhotoFallbackNode('div'));
+          }
+        });
+        img.src = `/api/photos/${ph.id}`;
+        img.alt = ph.alt;
         mediaBtn.appendChild(img);
       } else {
-        const emptyMedia = document.createElement('div');
-        emptyMedia.className = 'card-photo-empty';
-        emptyMedia.textContent = 'Foto em breve';
-        mediaBtn.appendChild(emptyMedia);
+        mediaBtn.appendChild(createPhotoFallbackNode('div'));
       }
 
       const body = document.createElement('div');
@@ -881,6 +929,9 @@ function initMotion() {
 }
 
 /* Eventos */
+bindPhotoRetry(els.modalProdImg, () => {
+  els.modalMediaEmpty.hidden = false;
+});
 els.categoryFilterGroup.addEventListener('keydown', (e) => {
   const buttons = Array.from(els.categoryFilterGroup.querySelectorAll('.category-filter-btn'));
   if (!buttons.length) return;
