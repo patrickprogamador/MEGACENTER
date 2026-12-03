@@ -650,19 +650,10 @@ function applyCategoryFilter(categoryId, options = {}) {
   }
 }
 
-function updateCategoryBarFades() {
-  const wrap = els.categoryFilterGroup?.parentElement;
-  if (!wrap || !els.categoryFilterGroup) return;
-  const { scrollLeft, scrollWidth, clientWidth } = els.categoryFilterGroup;
-  wrap.classList.toggle('has-fade-left', scrollLeft > 2);
-  wrap.classList.toggle('has-fade-right', scrollLeft + clientWidth < scrollWidth - 2);
-}
-
 function renderCategoryFilter(categories) {
   els.categoryFilterGroup.innerHTML = '';
   if (!categories.length) {
     els.categoryFilterBar.hidden = true;
-    updateCategoryBarFades();
     return;
   }
 
@@ -685,7 +676,6 @@ function renderCategoryFilter(categories) {
   categories.forEach((cat) => {
     els.categoryFilterGroup.appendChild(makeBtn(cat.name, cat.id));
   });
-  window.requestAnimationFrame(updateCategoryBarFades);
 }
 
 /* Renderização do Catálogo por Categoria */
@@ -1121,9 +1111,6 @@ els.categoryFilterGroup.addEventListener('keydown', (e) => {
   buttons[nextIdx].focus();
   buttons[nextIdx].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
 });
-
-els.categoryFilterGroup.addEventListener('scroll', updateCategoryBarFades, { passive: true });
-window.addEventListener('resize', updateCategoryBarFades, { passive: true });
 
 els.categoryFilterGroup.addEventListener('wheel', (e) => {
   if (els.categoryFilterGroup.scrollWidth <= els.categoryFilterGroup.clientWidth) return;
