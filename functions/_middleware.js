@@ -24,7 +24,7 @@ export async function onRequest(context) {
   }
 
   const indexUrl = new URL('/', url.origin);
-  const assetResponse = await env.ASSETS.fetch(new Request(indexUrl, { method: 'GET', headers: request.headers }));
+  const assetResponse = await env.ASSETS.fetch(new Request(indexUrl, { method: 'GET' }));
   if (!assetResponse.ok) return assetResponse;
 
   const catalog = await fetchCatalogFromAdmin(env);
@@ -74,7 +74,7 @@ export async function onRequest(context) {
 
   const headers = new Headers(assetResponse.headers);
   headers.set('Content-Type', 'text/html; charset=utf-8');
-  headers.set('Cache-Control', 'public, max-age=30, s-maxage=60');
+  headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
   headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('X-Frame-Options', 'DENY');

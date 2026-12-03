@@ -738,7 +738,12 @@ input, select, textarea { font-size: 1rem; }
   width: 24px;
   z-index: 2;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
 }
+
+.category-filter-bar > .container.has-fade-left::before { opacity: 1; }
+.category-filter-bar > .container.has-fade-right::after { opacity: 1; }
 
 .category-filter-bar > .container::before {
   left: var(--gutter);
@@ -765,7 +770,7 @@ input, select, textarea { font-size: 1rem; }
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 3px 18px;
+  padding: 3px 2px;
   user-select: none;
 }
 
