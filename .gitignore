@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.wrangler/
+.agents/
+SEGUNDO CEREBRO/
+.dev.vars
+.env
+.env.*
+*.log
