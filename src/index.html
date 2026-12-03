@@ -6,7 +6,7 @@
   <title>__PAGE_TITLE__</title>
   <meta name="description" content="__PAGE_DESC__">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FDFBF7">
   <link rel="canonical" href="__CANONICAL_URL__">
 
   <meta property="og:type" content="website">
@@ -27,75 +27,157 @@
 
   <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/img/logo-megacenter-192.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="/assets/img/logo-megacenter.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="/assets/app.css">
 
   <script type="application/ld+json">__STRUCTURED_DATA__</script>
 </head>
 <body>
-  <header class="floating-nav" id="floatingNav">
-    <div class="nav-pill">
-      <a href="#inicio" class="nav-brand" aria-label="Mega Center, voltar ao início">
-        <img src="/assets/img/logo-megacenter-192.webp" alt="Logo Mega Center" width="36" height="36" class="logo-bubble">
-        <span>Mega Center</span>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#inicio" class="brand-link" aria-label="Mega Center, voltar ao início">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">Mega Center</span>
       </a>
 
-      <div class="nav-actions">
-        <a href="https://wa.me/553138526503?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20da%20Mega%20Center." target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="WhatsApp da Mega Center">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-          </svg>
-        </a>
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#inicio" class="nav-link">Início</a>
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#historia" class="nav-link">História</a>
+        <a href="#local" class="nav-link">Local</a>
+      </nav>
 
-        <a href="https://www.instagram.com/megacenterjm/" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="Instagram da Mega Center">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-          </svg>
-        </a>
-
-        <button type="button" id="openCartBtn" class="btn-pedido shiny-btn" aria-label="Abrir pedido">
-          <span class="shiny-sweep" aria-hidden="true"></span>
-          <span class="btn-text">Pedido</span>
+      <div class="header-actions">
+        <button type="button" id="openCartBtn" class="btn-nav-cta" aria-label="Abrir pedido">
+          <span class="btn-sweep" aria-hidden="true"></span>
+          <span class="btn-label">Pedido</span>
           <span id="cartBadge" class="cart-badge" hidden>0</span>
+        </button>
+
+        <button type="button"
+                class="nav-toggle"
+                id="navToggle"
+                aria-expanded="false"
+                aria-controls="mobileDrawer"
+                aria-label="Abrir menu de navegação">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="mainContent">
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Menu de navegação" inert>
+    <div class="drawer-header">
+      <span class="drawer-brand">Mega Center</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Fechar menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Links do menu">
+      <a href="#inicio" class="drawer-link">Início</a>
+      <a href="#catalogo" class="drawer-link">Catálogo</a>
+      <a href="#historia" class="drawer-link">História</a>
+      <a href="#local" class="drawer-link">Local</a>
+    </nav>
+
+    <div class="drawer-footer">
+      <a href="https://wa.me/553138526503?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20da%20Mega%20Center."
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn-primary"
+         aria-label="Falar com a loja Mega Center">
+        <span class="btn-sweep" aria-hidden="true"></span>
+        <span class="btn-label">Falar com a loja</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="M13 6l6 6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <main id="mainContent" class="continuous-canvas">
     <!-- 1. HERO -->
-    <section id="inicio" class="section-band section-hero" data-rise>
-      <div class="container hero-inner">
-        <div class="hero-logo-wrap">
-          <img src="/assets/img/logo-megacenter.webp" alt="Logo oficial Mega Center Lojão Center" width="160" height="160" class="logo-bubble hero-logo" fetchpriority="high" decoding="async">
+    <section id="inicio" class="hero-section" aria-label="Apresentação da Mega Center">
+      <div class="hero-aura-layer" aria-hidden="true" data-parallax="-40">
+        <div class="aura-amber-primary"></div>
+        <div class="aura-amber-secondary"></div>
+        <div class="hero-ring-accent"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-mark-stage" data-parallax="16">
+          <img src="/assets/img/logo-megacenter.webp"
+               alt="Logo oficial LOJÃO CENTER | MEGA CENTER"
+               width="512"
+               height="512"
+               class="hero-brand-seal"
+               loading="eager"
+               fetchpriority="high"
+               decoding="async">
         </div>
-        <h1 class="hero-title">Mega Center</h1>
-        <p class="hero-subtitle">Lojão Center. Para você, sua família e sua casa.</p>
-        <p class="hero-support">Loja física em João Monlevade.</p>
-        <p class="hero-call">Compre aqui ou faça uma visita.</p>
-        <div class="hero-cta-row">
-          <a href="#catalogo" class="btn-solid btn-yellow shiny-btn">
-            <span class="shiny-sweep" aria-hidden="true"></span>
-            <span class="btn-text">Ver catálogo</span>
+
+        <p class="hero-identity-line" data-reveal>
+          <span class="identity-accent-bar" aria-hidden="true"></span>
+          <span>LOJÃO CENTER | MEGA CENTER</span>
+        </p>
+
+        <h1 class="hero-title" data-reveal>
+          Para você, sua família &amp; <span class="title-highlight">sua casa.</span>
+        </h1>
+
+        <p class="hero-subtitle" data-reveal>
+          Loja em João Monlevade, Minas Gerais.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <a href="https://wa.me/553138526503?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20da%20Mega%20Center."
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn-primary btn-hero-main"
+             aria-label="Falar com a Mega Center no WhatsApp">
+            <span class="btn-sweep" aria-hidden="true"></span>
+            <span class="btn-label">Enviar mensagem</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="M13 6l6 6-6 6"></path>
+            </svg>
           </a>
-          <a href="https://wa.me/553138526503?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20da%20Mega%20Center." target="_blank" rel="noopener noreferrer" class="btn-solid btn-black shiny-btn">
-            <span class="shiny-sweep" aria-hidden="true"></span>
-            <span class="btn-text">Falar no WhatsApp</span>
+
+          <a href="#categoryFilterBar" id="heroCatalogBtn" class="btn-ghost-link">
+            <span>Ver catálogo</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"></path>
+              <path d="M18 13l-6 6-6-6"></path>
+            </svg>
           </a>
         </div>
       </div>
-      <div class="section-divider" aria-hidden="true"></div>
     </section>
 
-    <!-- 2. CATÁLOGO POR CATEGORIA -->
-    <section id="catalogo" class="section-band section-catalog" data-rise aria-labelledby="catalogHeading">
-      <div class="container">
-        <header class="section-head">
-          <h2 id="catalogHeading" class="section-title">Catálogo</h2>
-          <p class="section-subtitle">Escolha o tamanho e finalize direto no WhatsApp ou monte seu pedido.</p>
-        </header>
+    <!-- 2. FAIXA ESCURA DO CATÁLOGO -->
+    <section id="catalogo" class="showcase-section" aria-labelledby="catalogHeading">
+      <div class="dark-zone-sentinel" aria-hidden="true"></div>
+      <div class="showcase-aura" aria-hidden="true" data-parallax="36"></div>
+
+      <div class="container showcase-container">
+        <div class="section-header showcase-header" data-reveal>
+          <span class="section-marker">
+            <span class="marker-line" aria-hidden="true"></span>
+            <span>Catálogo</span>
+          </span>
+          <h2 id="catalogHeading" class="section-title section-title-light">
+            Peças <span class="accent-word-amber">Mega Center</span>
+          </h2>
+        </div>
       </div>
 
       <div id="categoryFilterBar" class="category-filter-bar" hidden>
@@ -105,107 +187,140 @@
       </div>
 
       <div id="catalogCategories" class="categories-stack">
-        <div class="container catalog-empty" id="catalogStatus">Carregando peças da loja...</div>
-      </div>
-      <div class="section-divider" aria-hidden="true"></div>
-    </section>
-
-    <!-- 3. DÚVIDAS FREQUENTES -->
-    <section id="duvidas" class="section-band section-faq" data-rise aria-labelledby="faqHeading">
-      <div class="container faq-container">
-        <header class="section-head">
-          <h2 id="faqHeading" class="section-title">Dúvidas frequentes</h2>
-          <p class="section-subtitle">Informações sobre atendimento, envio e retirada na loja.</p>
-        </header>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>Como funciona a compra pelo catálogo?</summary>
-            <p>Você escolhe o tamanho na peça e toca em Comprar agora para abrir o WhatsApp com os dados prontos, ou junta várias peças no Pedido antes de enviar.</p>
-          </details>
-          <details class="faq-item">
-            <summary>A loja envia para outras cidades?</summary>
-            <p>Sim. Você pode simular PAC e SEDEX pelo CEP dentro de cada peça ou no pedido antes de falar com a loja.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Posso retirar na loja física?</summary>
-            <p>Sim. Nossa loja fica na R. Nova York, 191, Cruzeiro Celeste, em João Monlevade, MG.</p>
-          </details>
-          <details class="faq-item">
-            <summary>O valor exibido já fecha o pedido?</summary>
-            <p>O catálogo envia sua lista para atendimento no WhatsApp e a confirmação final de estoque e envio é feita pela loja.</p>
-          </details>
+        <div class="container">
+          <div class="catalog-empty" id="catalogStatus">Carregando peças da loja...</div>
         </div>
       </div>
-      <div class="section-divider" aria-hidden="true"></div>
     </section>
 
-    <!-- 4. LOJA FÍSICA E HORÁRIOS -->
-    <section id="visita" class="section-band section-visit" data-rise aria-labelledby="visitHeading">
-      <div class="container visit-container">
-        <header class="section-head">
-          <h2 id="visitHeading" class="section-title">João Monlevade, MG</h2>
-          <p class="section-subtitle">Compre aqui ou faça uma visita.</p>
-        </header>
+    <!-- 3. FAIXA DOS 24 ANOS -->
+    <section id="historia" class="journey-section" aria-label="Tempo de loja">
+      <div class="journey-aura" aria-hidden="true" data-parallax="-28"></div>
 
-        <div class="visit-grid">
-          <div class="visit-block">
-            <h3 class="visit-heading">Endereço</h3>
-            <p class="visit-text">R. Nova York, 191, Cruzeiro Celeste, João Monlevade, MG, 35931-112, Brasil</p>
-            <p class="visit-phone">Telefone: +55 31 3852-6503</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=R.+Nova+York%2C+191%2C+Cruzeiro+Celeste%2C+Jo%C3%A3o+Monlevade%2C+MG%2C+35931-112%2C+Brasil" target="_blank" rel="noopener noreferrer" class="btn-solid btn-red shiny-btn">
-              <span class="shiny-sweep" aria-hidden="true"></span>
-              <span class="btn-text">Ver rota no Google Maps</span>
-            </a>
+      <div class="container journey-container">
+        <div class="journey-band" data-reveal>
+          <div class="milestone-readout">
+            <span class="milestone-number" id="yearsCounter" data-count-to="24">24</span>
+            <span class="milestone-label">anos juntos!</span>
           </div>
+          <p class="journey-support">
+            Uma trajetória construída lado a lado com quem vive na cidade.
+          </p>
+        </div>
+      </div>
+    </section>
 
-          <div class="visit-block">
-            <h3 class="visit-heading">Horário de funcionamento</h3>
+    <!-- 4. ENDEREÇO E HORÁRIOS -->
+    <section id="local" class="location-section" aria-labelledby="localHeading">
+      <div class="container location-container">
+        <div class="location-grid">
+          <div class="location-info" data-reveal>
+            <span class="section-marker">
+              <span class="marker-line" aria-hidden="true"></span>
+              <span>Endereço</span>
+            </span>
+            <h2 id="localHeading" class="section-title">Onde estamos</h2>
+            <p class="location-address">
+              Rua Nova York, 191, Cruzeiro Celeste, João Monlevade, MG, CEP 35931-112
+            </p>
+            <p class="location-meta">Telefone: +55 31 3852-6503</p>
             <ul class="hours-list">
-              <li><span>Segunda a quinta:</span> <span>08:00 às 18:00</span></li>
-              <li><span>Sexta:</span> <span>08:00 às 18:00</span></li>
-              <li><span>Sábado:</span> <span>08:00 às 12:00</span></li>
-              <li><span>Domingo:</span> <span>fechada</span></li>
+              <li><span>Segunda a sexta</span><span>08h às 18h</span></li>
+              <li><span>Sábado</span><span>08h às 12h</span></li>
+              <li><span>Domingo</span><span>Fechado</span></li>
             </ul>
+
+            <div class="location-actions">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Nova+York%2C+191%2C+Cruzeiro+Celeste%2C+Jo%C3%A3o+Monlevade%2C+MG%2C+35931-112"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="btn-primary"
+                 aria-label="Traçar rota para Rua Nova York, 191, Cruzeiro Celeste, João Monlevade, MG">
+                <span class="btn-sweep" aria-hidden="true"></span>
+                <span class="btn-label">Traçar rota</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path>
+                  <circle cx="12" cy="11" r="2.2"></circle>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="location-map-wrap" data-reveal>
+            <div class="map-embed-card">
+              <div class="map-fallback">
+                <p class="map-fallback-address">Rua Nova York, 191, Cruzeiro Celeste, João Monlevade, MG, CEP 35931-112</p>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Nova+York%2C+191%2C+Cruzeiro+Celeste%2C+Jo%C3%A3o+Monlevade%2C+MG%2C+35931-112"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-card-cta">
+                  <span class="btn-sweep" aria-hidden="true"></span>
+                  <span class="btn-label">Traçar rota</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="section-divider" aria-hidden="true"></div>
     </section>
+
+    <!-- 5. FECHAMENTO E RODAPÉ -->
+    <footer class="closing-footer" id="contato">
+      <div class="dark-zone-sentinel" aria-hidden="true"></div>
+      <div class="footer-aura" aria-hidden="true" data-parallax="-22"></div>
+
+      <div class="container closing-container">
+        <div class="closing-cta-block" data-reveal>
+          <span class="section-marker section-marker-light">
+            <span class="marker-line" aria-hidden="true"></span>
+            <span>Atendimento</span>
+          </span>
+          <h2 class="closing-title">
+            Converse direto com a equipe da <span class="accent-word-amber">Mega Center</span>
+          </h2>
+          <a href="https://wa.me/553138526503?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20da%20Mega%20Center."
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn-primary"
+             aria-label="Falar com a loja Mega Center">
+            <span class="btn-sweep" aria-hidden="true"></span>
+            <span class="btn-label">Falar com a loja</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <p class="closing-group-line">
+            Acompanhe novidades no <a href="https://chat.whatsapp.com/FFWPsX9Ijn3F4jx89QDrfF" target="_blank" rel="noopener noreferrer" class="closing-group-link">grupo de avisos</a>.
+          </p>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-col-brand">
+            <p class="footer-brand-name">Mega Center</p>
+          </div>
+
+          <div class="footer-col-info">
+            <p class="footer-links">
+              <a href="https://www.instagram.com/megacenterjm" target="_blank" rel="noopener noreferrer" class="footer-link">@megacenterjm</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Nova+York%2C+191%2C+Cruzeiro+Celeste%2C+Jo%C3%A3o+Monlevade%2C+MG%2C+35931-112" target="_blank" rel="noopener noreferrer" class="footer-link">Traçar rota</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="/assets/img/logo-megacenter-192.webp" alt="Logo Mega Center" width="44" height="44" class="logo-bubble">
-        <div>
-          <strong>Mega Center</strong>
-          <p>Lojão Center. Para você, sua família e sua casa.</p>
-        </div>
-      </div>
-
-      <div class="footer-links">
-        <a href="https://chat.whatsapp.com/FFWPsX9Ijn3F4jx89QDrfF" target="_blank" rel="noopener noreferrer" class="btn-solid btn-yellow shiny-btn">
-          <span class="shiny-sweep" aria-hidden="true"></span>
-          <span class="btn-text">Grupo de novidades</span>
-        </a>
-
-        <a href="https://www.instagram.com/megacenterjm/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Instagram da Mega Center">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </footer>
-
   <!-- BOTÃO FLUTUANTE WHATSAPP -->
-  <a href="https://wa.me/553138526503?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20da%20Mega%20Center." target="_blank" rel="noopener noreferrer" class="whatsapp-float shiny-btn" aria-label="Falar no WhatsApp da Mega Center">
-    <span class="shiny-sweep" aria-hidden="true"></span>
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  <a href="https://wa.me/553138526503?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20da%20Mega%20Center."
+     target="_blank"
+     rel="noopener noreferrer"
+     class="wa-float-btn"
+     aria-label="Falar no WhatsApp da Mega Center">
+    <span class="btn-sweep" aria-hidden="true"></span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
     </svg>
   </a>
 
@@ -213,8 +328,8 @@
   <div id="productModal" class="sheet-backdrop" hidden>
     <div class="sheet-dialog" role="dialog" aria-modal="true" aria-labelledby="modalProdName" data-lenis-prevent>
       <div class="sheet-header">
-        <span id="modalProdCategory" class="sheet-category"></span>
-        <button type="button" id="closeProductModalBtn" class="sheet-close" aria-label="Fechar peça">
+        <p id="modalProdCategory" class="sheet-category"></p>
+        <button type="button" id="closeProductModalBtn" class="sheet-close" aria-label="Fechar detalhes">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
