@@ -660,11 +660,14 @@ input, select, textarea { font-size: 1rem; }
 }
 
 /* Tipografia compartilhada de seção */
-.section-header { margin-bottom: clamp(20px, 3.5vw, 32px); }
+.section-header {
+  margin-bottom: clamp(20px, 3.5vw, 32px);
+  text-align: center;
+}
 .section-marker {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 10px;
   font-size: 0.875rem;
   font-weight: 600;
@@ -686,7 +689,13 @@ input, select, textarea { font-size: 1rem; }
   font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--ink-dark);
+}
+.section-subtitle {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 56ch;
 }
 .section-title-light { color: var(--ink-light); }
 .accent-word-amber { color: var(--amber-core); }
@@ -829,6 +838,7 @@ input, select, textarea { font-size: 1rem; }
   margin-inline: auto;
   padding-inline: var(--gutter);
   margin-bottom: 18px;
+  text-align: center;
 }
 
 .category-title {
@@ -838,7 +848,10 @@ input, select, textarea { font-size: 1rem; }
   color: var(--ink-light);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .category-title::before {
@@ -896,13 +909,19 @@ input, select, textarea { font-size: 1rem; }
   .rail-arrow { display: inline-flex; }
 }
 
-/* Card idêntico à referência: retrato cover 22%, corpo escuro alinhado na base */
+/* Card com borda e superfície uniforme */
 .product-card {
   flex: 0 0 clamp(134px, 41.5vw, 210px);
   width: clamp(134px, 41.5vw, 210px);
   display: flex;
   flex-direction: column;
   scroll-snap-align: start;
+  border: 1.5px solid var(--border-amber);
+  background-color: var(--surface-dark-soft);
+  border-radius: 16px;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-editorial);
 }
 
 @media (min-width: 768px) {
@@ -926,11 +945,10 @@ input, select, textarea { font-size: 1rem; }
   width: 100%;
   padding: 0;
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: 14px 14px 0 0;
   background-color: var(--surface-dark-soft);
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.45);
 }
 
 .card-photo {
@@ -945,6 +963,10 @@ input, select, textarea { font-size: 1rem; }
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .product-card:hover {
+    border-color: var(--amber-core);
+    transform: translateY(-2px);
+  }
   .product-card:hover .card-photo { transform: scale(1.035); }
 }
 
@@ -961,7 +983,7 @@ input, select, textarea { font-size: 1rem; }
 }
 
 .card-body {
-  padding: 14px 2px 4px;
+  padding: 12px 12px 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1149,11 +1171,10 @@ input, select, textarea { font-size: 1rem; }
   width: 100%;
   aspect-ratio: 16 / 10;
   min-height: 190px;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 195, 1, 0.65);
+  border-radius: 16px;
+  border: 1.5px solid var(--border-dark);
   background-color: var(--surface-light-warm);
   overflow: hidden;
-  box-shadow: 0 18px 42px rgba(20, 16, 8, 0.08);
 }
 
 .map-fallback {
