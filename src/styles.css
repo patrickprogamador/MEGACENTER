@@ -40,6 +40,9 @@ html {
   font-size: 16px;
   overflow-x: clip;
   scroll-behavior: auto;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -52,11 +55,16 @@ body {
   overflow-x: clip;
   padding-bottom: calc(96px + env(safe-area-inset-bottom));
   -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; }
+button, a, label, input, select, textarea, summary { touch-action: manipulation; }
+input, select, textarea { font-size: 1rem; }
 
 .container {
   width: 100%;
@@ -398,7 +406,9 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .card-media-btn {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   padding: 0;
   border: none;
@@ -410,8 +420,10 @@ button { font-family: inherit; cursor: pointer; }
 .card-photo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background-color: var(--white);
 }
 
 .card-photo-empty {
@@ -716,20 +728,26 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .sheet-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   max-height: 40dvh;
   aspect-ratio: 3 / 4;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border-dark);
+  background-color: var(--white);
   touch-action: pan-y;
 }
 
 .sheet-photo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background-color: var(--white);
   user-select: none;
 }
 
@@ -747,10 +765,11 @@ button { font-family: inherit; cursor: pointer; }
   width: 52px;
   height: 68px;
   flex-shrink: 0;
+  background-color: var(--white);
 }
 
 .thumb-btn.is-active { border-color: var(--yellow); }
-.thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
+.thumb-btn img { width: 100%; height: 100%; max-width: 100%; object-fit: contain; background-color: var(--white); }
 
 .sheet-title { margin: 0; font-size: 1.25rem; font-weight: 700; }
 .sheet-price { margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--red); }
@@ -785,7 +804,7 @@ button { font-family: inherit; cursor: pointer; }
   border: 1.5px solid var(--black);
   border-radius: 10px;
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 1rem;
   background-color: var(--white);
   color: var(--ink-black);
 }
@@ -827,7 +846,7 @@ button { font-family: inherit; cursor: pointer; }
   border: 1.5px solid var(--black);
   border-radius: 12px;
 }
-.cart-thumb { width: 56px; height: 74px; object-fit: cover; border-radius: 8px; }
+.cart-thumb { width: 56px; height: 74px; max-width: 100%; object-fit: contain; background-color: var(--white); border-radius: 8px; }
 .cart-info strong { display: block; font-size: 0.94rem; }
 .cart-info span { display: block; font-size: 0.82rem; font-weight: 600; }
 
