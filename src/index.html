@@ -214,8 +214,8 @@
       </div>
 
       <div id="productModalBody" class="sheet-body" data-lenis-prevent>
-        <div class="sheet-media">
-          <img id="modalProdImg" src="" alt="" width="480" height="640" class="sheet-photo" draggable="false">
+        <div class="sheet-media" id="modalMediaTrigger" role="button" tabindex="0" aria-label="Ampliar foto da peça em tela cheia">
+          <img id="modalProdImg" src="" alt="" class="sheet-photo" decoding="async" draggable="false">
         </div>
         <div id="modalPhotoThumbs" class="sheet-thumbs" hidden></div>
 
@@ -301,6 +301,20 @@
         </button>
       </div>
     </div>
+  </div>
+
+  <!-- VISUALIZADOR TELA CHEIA -->
+  <div id="photoViewer" class="viewer-backdrop" role="dialog" aria-modal="true" aria-label="Foto da peça em tela cheia" hidden data-lenis-prevent>
+    <div class="viewer-toolbar">
+      <div class="viewer-zoom-controls">
+        <button type="button" id="viewerZoomOutBtn" class="viewer-btn" aria-label="Reduzir zoom">-</button>
+        <button type="button" id="viewerZoomInBtn" class="viewer-btn" aria-label="Ampliar zoom">+</button>
+      </div>
+      <button type="button" id="viewerCloseBtn" class="viewer-btn" aria-label="Fechar visualização">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="viewerTrack" class="viewer-track" data-lenis-prevent></div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

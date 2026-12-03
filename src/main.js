@@ -22,6 +22,18 @@ const state = {
     shippingOptions: [],
     selectedShipping: null
   },
+  viewer: {
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    activeIndex: 0,
+    dragging: false,
+    dragStartX: 0,
+    dragStartY: 0,
+    basePanX: 0,
+    basePanY: 0,
+    lastOpener: null
+  },
   lenis: null
 };
 
@@ -34,8 +46,14 @@ const els = {
   productModalBody: document.getElementById('productModalBody'),
   closeProductModalBtn: document.getElementById('closeProductModalBtn'),
   modalProdCategory: document.getElementById('modalProdCategory'),
+  modalMediaTrigger: document.getElementById('modalMediaTrigger'),
   modalProdImg: document.getElementById('modalProdImg'),
   modalPhotoThumbs: document.getElementById('modalPhotoThumbs'),
+  photoViewer: document.getElementById('photoViewer'),
+  viewerTrack: document.getElementById('viewerTrack'),
+  viewerCloseBtn: document.getElementById('viewerCloseBtn'),
+  viewerZoomInBtn: document.getElementById('viewerZoomInBtn'),
+  viewerZoomOutBtn: document.getElementById('viewerZoomOutBtn'),
   modalProdName: document.getElementById('modalProdName'),
   modalProdPrice: document.getElementById('modalProdPrice'),
   modalProdDesc: document.getElementById('modalProdDesc'),
@@ -298,6 +316,7 @@ function openProductModal(productId) {
       img.alt = ph.alt;
       btn.appendChild(img);
       btn.addEventListener('click', () => {
+        state.modal.photoIndex = idx;
         els.modalProdImg.src = `/api/photos/${ph.id}`;
         els.modalProdImg.alt = ph.alt;
         els.modalPhotoThumbs.querySelectorAll('.thumb-btn').forEach((b, i) => {
@@ -320,7 +339,79 @@ function openProductModal(productId) {
 
 function closeProductModal() {
   els.productModal.hidden = true;
-  lockBackgroundScroll(!els.cartModal.hidden);
+  lockBackgroundScroll(!els.cartModal.hidden || !els.photoViewer.hidden);
+}
+
+/* Visualizador Tela Cheia */
+function applyViewerTransform() {
+  const imgs = els.viewerTrack.querySelectorAll('.viewer-img');
+  imgs.forEach((img, idx) => {
+    if (idx === state.viewer.activeIndex) {
+      img.style.transform = `translate3d(${state.viewer.panX}px, ${state.viewer.panY}px, 0) scale(${state.viewer.zoom})`;
+    } else {
+      img.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
+    }
+  });
+  els.viewerTrack.classList.toggle('is-zoomed', state.viewer.zoom > 1);
+  els.viewerZoomOutBtn.disabled = state.viewer.zoom <= 1;
+  els.viewerZoomInBtn.disabled = state.viewer.zoom >= 3;
+}
+
+function setViewerZoom(nextZoom) {
+  state.viewer.zoom = Math.max(1, Math.min(3, nextZoom));
+  if (state.viewer.zoom === 1) {
+    state.viewer.panX = 0;
+    state.viewer.panY = 0;
+  }
+  applyViewerTransform();
+}
+
+function openPhotoViewer(startIndex = 0) {
+  const prod = state.productsById.get(state.modal.productId);
+  if (!prod) return;
+  const photos = prod.photos?.length
+    ? prod.photos.map((ph) => ({ src: `/api/photos/${ph.id}`, alt: ph.alt }))
+    : [{ src: '/assets/img/logo-megacenter.webp', alt: prod.name }];
+
+  state.viewer.lastOpener = document.activeElement;
+  state.viewer.activeIndex = Math.max(0, Math.min(photos.length - 1, startIndex));
+  state.viewer.zoom = 1;
+  state.viewer.panX = 0;
+  state.viewer.panY = 0;
+
+  els.viewerTrack.innerHTML = '';
+  photos.forEach((ph) => {
+    const slide = document.createElement('div');
+    slide.className = 'viewer-slide';
+    const img = document.createElement('img');
+    img.src = ph.src;
+    img.alt = ph.alt;
+    img.className = 'viewer-img';
+    img.draggable = false;
+    slide.appendChild(img);
+    slide.addEventListener('click', (e) => {
+      if (e.target === slide) closePhotoViewer();
+    });
+    els.viewerTrack.appendChild(slide);
+  });
+
+  els.photoViewer.hidden = false;
+  lockBackgroundScroll(true);
+  applyViewerTransform();
+  els.viewerTrack.scrollLeft = state.viewer.activeIndex * (els.viewerTrack.clientWidth || window.innerWidth);
+  els.viewerCloseBtn.focus();
+}
+
+function closePhotoViewer() {
+  if (els.photoViewer.hidden) return;
+  els.photoViewer.hidden = true;
+  state.viewer.zoom = 1;
+  state.viewer.panX = 0;
+  state.viewer.panY = 0;
+  lockBackgroundScroll(!els.productModal.hidden || !els.cartModal.hidden);
+  if (state.viewer.lastOpener && typeof state.viewer.lastOpener.focus === 'function') {
+    state.viewer.lastOpener.focus();
+  }
 }
 
 /* Modal Pedido (Carrinho) */
@@ -708,9 +799,55 @@ els.cartModal.addEventListener('click', (e) => { if (e.target === els.cartModal)
 els.closeProductModalBtn.addEventListener('click', closeProductModal);
 els.productModal.addEventListener('click', (e) => { if (e.target === els.productModal) closeProductModal(); });
 
+els.modalMediaTrigger.addEventListener('click', () => openPhotoViewer(state.modal.photoIndex));
+els.modalMediaTrigger.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openPhotoViewer(state.modal.photoIndex);
+  }
+});
+
+els.viewerCloseBtn.addEventListener('click', closePhotoViewer);
+els.viewerZoomInBtn.addEventListener('click', () => setViewerZoom(state.viewer.zoom + 0.5));
+els.viewerZoomOutBtn.addEventListener('click', () => setViewerZoom(state.viewer.zoom - 0.5));
+
+els.viewerTrack.addEventListener('scroll', () => {
+  if (state.viewer.zoom > 1) return;
+  const width = els.viewerTrack.clientWidth || window.innerWidth;
+  const nextIdx = Math.round(els.viewerTrack.scrollLeft / width);
+  if (nextIdx !== state.viewer.activeIndex) {
+    state.viewer.activeIndex = nextIdx;
+  }
+}, { passive: true });
+
+els.viewerTrack.addEventListener('pointerdown', (e) => {
+  if (state.viewer.zoom <= 1 || !e.target.classList.contains('viewer-img')) return;
+  state.viewer.dragging = true;
+  state.viewer.dragStartX = e.clientX;
+  state.viewer.dragStartY = e.clientY;
+  state.viewer.basePanX = state.viewer.panX;
+  state.viewer.basePanY = state.viewer.panY;
+  e.target.setPointerCapture(e.pointerId);
+});
+
+els.viewerTrack.addEventListener('pointermove', (e) => {
+  if (!state.viewer.dragging) return;
+  state.viewer.panX = state.viewer.basePanX + (e.clientX - state.viewer.dragStartX);
+  state.viewer.panY = state.viewer.basePanY + (e.clientY - state.viewer.dragStartY);
+  applyViewerTransform();
+});
+
+els.viewerTrack.addEventListener('pointerup', () => {
+  state.viewer.dragging = false;
+});
+els.viewerTrack.addEventListener('pointercancel', () => {
+  state.viewer.dragging = false;
+});
+
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (!els.productModal.hidden) closeProductModal();
+    if (!els.photoViewer.hidden) closePhotoViewer();
+    else if (!els.productModal.hidden) closeProductModal();
     else if (!els.cartModal.hidden) closeCartModal();
   }
 });
