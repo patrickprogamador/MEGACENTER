@@ -626,7 +626,7 @@ async function requestShipping(cepValue, items, resultsContainer, onSelect) {
   }
 }
 
-function applyCategoryFilter(categoryId) {
+function applyCategoryFilter(categoryId, options = {}) {
   const validId = categoryId && state.categoryById.has(categoryId) ? categoryId : '';
   state.selectedCategoryId = validId;
   saveCategoryToStorage(validId);
@@ -637,11 +637,17 @@ function applyCategoryFilter(categoryId) {
   });
 
   const buttons = els.categoryFilterGroup.querySelectorAll('.category-filter-btn');
+  let activeBtn = null;
   buttons.forEach((btn) => {
     const active = (btn.dataset.categoryId || '') === validId;
     btn.setAttribute('aria-pressed', String(active));
     btn.classList.toggle('is-active', active);
+    if (active) activeBtn = btn;
   });
+
+  if (options.scrollIntoView && activeBtn) {
+    activeBtn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }
 }
 
 function renderCategoryFilter(categories) {
@@ -660,7 +666,7 @@ function renderCategoryFilter(categories) {
     btn.dataset.categoryId = categoryId;
     btn.textContent = label;
     btn.addEventListener('click', () => {
-      applyCategoryFilter(categoryId);
+      applyCategoryFilter(categoryId, { scrollIntoView: true });
       ScrollTrigger.refresh();
     });
     return btn;
@@ -1103,8 +1109,50 @@ els.categoryFilterGroup.addEventListener('keydown', (e) => {
 
   e.preventDefault();
   buttons[nextIdx].focus();
-  buttons[nextIdx].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  buttons[nextIdx].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
 });
+
+els.categoryFilterGroup.addEventListener('wheel', (e) => {
+  if (els.categoryFilterGroup.scrollWidth <= els.categoryFilterGroup.clientWidth) return;
+  const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (!delta) return;
+  e.preventDefault();
+  els.categoryFilterGroup.scrollLeft += delta;
+}, { passive: false });
+
+{
+  let dragState = { down: false, dragged: false, startX: 0, startScrollLeft: 0 };
+  els.categoryFilterGroup.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    dragState = {
+      down: true,
+      dragged: false,
+      startX: e.clientX,
+      startScrollLeft: els.categoryFilterGroup.scrollLeft
+    };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragState.down) return;
+    const dx = e.clientX - dragState.startX;
+    if (Math.abs(dx) > 4) {
+      dragState.dragged = true;
+      els.categoryFilterGroup.classList.add('is-dragging');
+      els.categoryFilterGroup.scrollLeft = dragState.startScrollLeft - dx;
+    }
+  });
+  window.addEventListener('pointerup', () => {
+    if (!dragState.down) return;
+    dragState.down = false;
+    els.categoryFilterGroup.classList.remove('is-dragging');
+  });
+  els.categoryFilterGroup.addEventListener('click', (e) => {
+    if (dragState.dragged) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragState.dragged = false;
+    }
+  }, true);
+}
 
 els.openCartBtn.addEventListener('click', openCartModal);
 els.closeCartModalBtn.addEventListener('click', closeCartModal);
