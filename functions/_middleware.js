@@ -23,8 +23,8 @@ export async function onRequest(context) {
     return next();
   }
 
-  const indexUrl = new URL('/index.html', url.origin);
-  const assetResponse = await env.ASSETS.fetch(new Request(indexUrl, request));
+  const indexUrl = new URL('/', url.origin);
+  const assetResponse = await env.ASSETS.fetch(new Request(indexUrl, { method: 'GET', headers: request.headers }));
   if (!assetResponse.ok) return assetResponse;
 
   const catalog = await fetchCatalogFromAdmin(env);
