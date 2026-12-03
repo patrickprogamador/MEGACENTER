@@ -229,7 +229,7 @@ input, select, textarea { font-size: 1rem; }
   overflow: hidden;
 }
 
-.section-band.section-catalog { z-index: 2; }
+.section-band.section-catalog { z-index: 2; overflow-x: clip; overflow-y: visible; }
 .section-band.section-faq { z-index: 3; background-color: var(--black); color: var(--ink-white); }
 .section-band.section-visit { z-index: 4; background-color: var(--white); color: var(--ink-black); }
 
@@ -306,6 +306,67 @@ input, select, textarea { font-size: 1rem; }
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
+}
+
+/* Seletor de Categorias */
+.category-filter-bar {
+  position: sticky;
+  top: calc(70px + env(safe-area-inset-top));
+  z-index: 40;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 10px 0 12px;
+  margin-bottom: 28px;
+}
+
+.category-filter-group {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 3px 2px;
+}
+
+.category-filter-group::-webkit-scrollbar { display: none; }
+
+.category-filter-btn {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--black);
+  background-color: var(--white);
+  color: var(--ink-black);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-filter-btn.is-active,
+.category-filter-btn[aria-pressed="true"] {
+  background-color: var(--black);
+  color: var(--yellow);
+  border-width: 2px;
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--yellow);
+}
+
+.category-filter-btn:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
 }
 
 /* Categorias e Faixa Horizontal */
@@ -412,7 +473,7 @@ input, select, textarea { font-size: 1rem; }
   width: 100%;
   padding: 0;
   border: none;
-  background-color: var(--white);
+  background-color: transparent;
   aspect-ratio: 3 / 4;
   overflow: hidden;
 }
@@ -422,8 +483,9 @@ input, select, textarea { font-size: 1rem; }
   height: 100%;
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain;
-  background-color: var(--white);
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
 }
 
 .card-photo-empty {
@@ -938,7 +1000,7 @@ input, select, textarea { font-size: 1rem; }
   border: 1.5px solid var(--black);
   border-radius: 12px;
 }
-.cart-thumb { width: 56px; height: 74px; max-width: 100%; object-fit: contain; background-color: var(--white); border-radius: 8px; }
+.cart-thumb { width: 56px; height: 74px; max-width: 100%; object-fit: cover; border-radius: 8px; display: block; }
 .cart-info strong { display: block; font-size: 0.94rem; }
 .cart-info span { display: block; font-size: 0.82rem; font-weight: 600; }
 

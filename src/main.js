@@ -6,9 +6,29 @@ gsap.registerPlugin(ScrollTrigger);
 
 const WHATSAPP_NUMBER = '553138526503';
 const CART_STORAGE_KEY = 'mc_cart_v1';
+const CATEGORY_STORAGE_KEY = 'mc_catalog_category_v1';
+
+function loadCategoryFromStorage() {
+  try {
+    return sessionStorage.getItem(CATEGORY_STORAGE_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function saveCategoryToStorage(categoryId) {
+  try {
+    if (categoryId) {
+      sessionStorage.setItem(CATEGORY_STORAGE_KEY, categoryId);
+    } else {
+      sessionStorage.removeItem(CATEGORY_STORAGE_KEY);
+    }
+  } catch {}
+}
 
 const state = {
   catalog: { shippingEnabled: true, maxItemQty: 10, categories: [] },
+  selectedCategoryId: loadCategoryFromStorage(),
   productsById: new Map(),
   categoryById: new Map(),
   cardSelectedSizes: new Map(),
@@ -38,6 +58,8 @@ const state = {
 };
 
 const els = {
+  categoryFilterBar: document.getElementById('categoryFilterBar'),
+  categoryFilterGroup: document.getElementById('categoryFilterGroup'),
   catalogCategories: document.getElementById('catalogCategories'),
   catalogStatus: document.getElementById('catalogStatus'),
   openCartBtn: document.getElementById('openCartBtn'),
@@ -553,6 +575,52 @@ async function requestShipping(cepValue, items, resultsContainer, onSelect) {
   }
 }
 
+function applyCategoryFilter(categoryId) {
+  const validId = categoryId && state.categoryById.has(categoryId) ? categoryId : '';
+  state.selectedCategoryId = validId;
+  saveCategoryToStorage(validId);
+
+  const blocks = els.catalogCategories.querySelectorAll('.category-block');
+  blocks.forEach((block) => {
+    block.hidden = Boolean(validId) && block.dataset.categoryId !== validId;
+  });
+
+  const buttons = els.categoryFilterGroup.querySelectorAll('.category-filter-btn');
+  buttons.forEach((btn) => {
+    const active = (btn.dataset.categoryId || '') === validId;
+    btn.setAttribute('aria-pressed', String(active));
+    btn.classList.toggle('is-active', active);
+  });
+}
+
+function renderCategoryFilter(categories) {
+  els.categoryFilterGroup.innerHTML = '';
+  if (!categories.length) {
+    els.categoryFilterBar.hidden = true;
+    return;
+  }
+
+  els.categoryFilterBar.hidden = false;
+
+  const makeBtn = (label, categoryId) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'category-filter-btn';
+    btn.dataset.categoryId = categoryId;
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      applyCategoryFilter(categoryId);
+      ScrollTrigger.refresh();
+    });
+    return btn;
+  };
+
+  els.categoryFilterGroup.appendChild(makeBtn('Todos', ''));
+  categories.forEach((cat) => {
+    els.categoryFilterGroup.appendChild(makeBtn(cat.name, cat.id));
+  });
+}
+
 /* Renderização do Catálogo por Categoria */
 function renderCatalog() {
   els.catalogCategories.innerHTML = '';
@@ -561,6 +629,7 @@ function renderCatalog() {
 
   const categories = state.catalog.categories || [];
   if (!categories.length) {
+    renderCategoryFilter([]);
     const empty = document.createElement('div');
     empty.className = 'container';
     const box = document.createElement('div');
@@ -578,6 +647,7 @@ function renderCatalog() {
     const section = document.createElement('section');
     section.className = 'category-block';
     section.id = `cat-${cat.slug}`;
+    section.dataset.categoryId = cat.id;
 
     const head = document.createElement('div');
     head.className = 'category-head';
@@ -607,7 +677,20 @@ function renderCatalog() {
     prevBtn.onclick = () => rail.scrollBy({ left: -rail.clientWidth * 0.75, behavior: 'smooth' });
     nextBtn.onclick = () => rail.scrollBy({ left: rail.clientWidth * 0.75, behavior: 'smooth' });
 
-    cat.products.forEach((prod) => {
+    const products = Array.isArray(cat.products) ? cat.products : [];
+    if (!products.length) {
+      const emptyWrap = document.createElement('div');
+      emptyWrap.className = 'container';
+      const emptyBox = document.createElement('div');
+      emptyBox.className = 'catalog-empty';
+      emptyBox.textContent = 'As peças da Mega Center serão publicadas aqui em breve.';
+      emptyWrap.appendChild(emptyBox);
+      section.append(head, emptyWrap);
+      els.catalogCategories.appendChild(section);
+      return;
+    }
+
+    products.forEach((prod) => {
       state.productsById.set(prod.id, prod);
 
       const card = document.createElement('article');
@@ -714,11 +797,13 @@ function renderCatalog() {
     els.catalogCategories.appendChild(section);
   });
 
+  renderCategoryFilter(categories);
   reconcileCartWithCatalog();
 
   // Suporte a rota direta /peca/:slug ou /categoria/:slug
   const path = window.location.pathname;
   if (path.startsWith('/peca/')) {
+    applyCategoryFilter(state.selectedCategoryId);
     const slug = decodeURIComponent(path.replace(/^\/peca\//, '').replace(/\/+$/, ''));
     for (const p of state.productsById.values()) {
       if (p.slug === slug) {
@@ -728,8 +813,12 @@ function renderCatalog() {
     }
   } else if (path.startsWith('/categoria/')) {
     const slug = decodeURIComponent(path.replace(/^\/categoria\//, '').replace(/\/+$/, ''));
+    const matchedCat = categories.find((c) => c.slug === slug);
+    applyCategoryFilter(matchedCat ? matchedCat.id : state.selectedCategoryId);
     const target = document.getElementById(`cat-${slug}`);
     if (target) target.scrollIntoView({ behavior: 'smooth' });
+  } else {
+    applyCategoryFilter(state.selectedCategoryId);
   }
 }
 
@@ -792,6 +881,24 @@ function initMotion() {
 }
 
 /* Eventos */
+els.categoryFilterGroup.addEventListener('keydown', (e) => {
+  const buttons = Array.from(els.categoryFilterGroup.querySelectorAll('.category-filter-btn'));
+  if (!buttons.length) return;
+  const currentIdx = buttons.indexOf(document.activeElement);
+  if (currentIdx === -1) return;
+
+  let nextIdx = -1;
+  if (e.key === 'ArrowRight') nextIdx = (currentIdx + 1) % buttons.length;
+  else if (e.key === 'ArrowLeft') nextIdx = (currentIdx - 1 + buttons.length) % buttons.length;
+  else if (e.key === 'Home') nextIdx = 0;
+  else if (e.key === 'End') nextIdx = buttons.length - 1;
+  else return;
+
+  e.preventDefault();
+  buttons[nextIdx].focus();
+  buttons[nextIdx].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+});
+
 els.openCartBtn.addEventListener('click', openCartModal);
 els.closeCartModalBtn.addEventListener('click', closeCartModal);
 els.cartModal.addEventListener('click', (e) => { if (e.target === els.cartModal) closeCartModal(); });
