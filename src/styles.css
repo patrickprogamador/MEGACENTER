@@ -536,8 +536,8 @@ input, select, textarea { font-size: 1rem; }
   overflow: hidden;
   z-index: 0;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
 }
 
 .hero-bg-tracks {
@@ -548,7 +548,7 @@ input, select, textarea { font-size: 1rem; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .bg-marquee-viewport {
@@ -560,21 +560,23 @@ input, select, textarea { font-size: 1rem; }
   display: flex;
   flex-wrap: nowrap;
   align-items: stretch;
-  gap: 10px;
+  gap: 12px;
   width: max-content;
   will-change: transform;
 }
 
-@media (min-width: 768px) {
-  .bg-marquee-track { gap: 14px; }
-}
-
 .hero-bg-item {
   flex: 0 0 auto;
-  width: clamp(114px, 31vw, 190px);
+  width: clamp(168px, 58vw, 260px);
   aspect-ratio: 3 / 4;
   border-radius: 14px;
   overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .hero-bg-tracks { gap: 18px; }
+  .bg-marquee-track { gap: 18px; }
+  .hero-bg-item { width: clamp(240px, 23vw, 360px); }
 }
 
 .bg-marquee-img {
@@ -582,8 +584,8 @@ input, select, textarea { font-size: 1rem; }
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0.42;
-  filter: saturate(0.85);
+  opacity: 0.86;
+  filter: saturate(1);
   display: block;
 }
 
@@ -594,9 +596,9 @@ input, select, textarea { font-size: 1rem; }
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(253, 251, 247, 0.90) 0%,
-    rgba(253, 251, 247, 0.68) 46%,
-    rgba(253, 251, 247, 0.78) 76%,
+    rgba(253, 251, 247, 0.34),
+    rgba(253, 251, 247, 0.18) 42%,
+    rgba(253, 251, 247, 0.22) 70%,
     var(--surface-light) 100%
   );
 }
@@ -648,6 +650,25 @@ input, select, textarea { font-size: 1rem; }
   text-align: center;
 }
 
+.hero-container > :not(.hero-content-veil) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content-veil {
+  position: absolute;
+  inset: -24px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 58% 52% at 50% 44%,
+    rgba(253, 251, 247, 0.94),
+    rgba(253, 251, 247, 0.82) 46%,
+    rgba(253, 251, 247, 0.42) 70%,
+    transparent 82%
+  );
+}
+
 .hero-mark-stage {
   margin-bottom: clamp(16px, 2.8vh, 24px);
   display: flex;
@@ -660,6 +681,11 @@ input, select, textarea { font-size: 1rem; }
   height: auto;
   max-width: 100%;
   object-fit: contain;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
 }
 
 .hero-identity-line {
@@ -1159,6 +1185,9 @@ input, select, textarea { font-size: 1rem; }
 .milestone-stage {
   position: relative;
   overflow: hidden;
+  min-height: clamp(190px, 28vw, 340px);
+  display: flex;
+  align-items: center;
   padding: clamp(24px, 4vw, 42px) 0;
   width: 100%;
 }
@@ -1168,8 +1197,8 @@ input, select, textarea { font-size: 1rem; }
   overflow: hidden;
   z-index: 0;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
 }
 .journey-bg-tracks {
   position: relative;
@@ -1181,10 +1210,17 @@ input, select, textarea { font-size: 1rem; }
 }
 .journey-bg-item {
   flex: 0 0 auto;
-  width: clamp(96px, 26vw, 152px);
+  width: clamp(140px, 48vw, 220px);
   aspect-ratio: 4 / 5;
   border-radius: 12px;
   overflow: hidden;
+}
+@media (min-width: 768px) {
+  .journey-bg-item { width: clamp(200px, 19vw, 300px); }
+}
+.journey-bg-layer .bg-marquee-img {
+  opacity: 0.8;
+  filter: saturate(1);
 }
 .journey-bg-scrim {
   position: absolute;
@@ -1194,12 +1230,36 @@ input, select, textarea { font-size: 1rem; }
   background: linear-gradient(
     180deg,
     var(--surface-light) 0%,
-    rgba(253, 251, 247, 0.88) 26%,
-    rgba(253, 251, 247, 0.88) 74%,
+    rgba(253, 251, 247, 0.24) 24%,
+    rgba(253, 251, 247, 0.24) 76%,
     var(--surface-light) 100%
   );
 }
-.milestone-readout { position: relative; z-index: 2; display: inline-flex; align-items: baseline; gap: 12px; }
+.milestone-readout {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 24px;
+}
+.milestone-readout > :not(.journey-content-veil) {
+  position: relative;
+  z-index: 1;
+}
+.journey-content-veil {
+  position: absolute;
+  inset: -18px -28px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 64% 62% at 50% 50%,
+    rgba(253, 251, 247, 0.94),
+    rgba(253, 251, 247, 0.82) 48%,
+    rgba(253, 251, 247, 0.42) 72%,
+    transparent 86%
+  );
+}
 .milestone-number {
   font-size: clamp(2.25rem, 6vw, 3.5rem);
   font-weight: 600;
