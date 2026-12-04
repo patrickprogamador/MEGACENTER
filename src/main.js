@@ -1078,6 +1078,44 @@ function initMotion() {
     });
   }
 
+  const bgMarquees = [];
+  gsap.utils.toArray('[data-bg-marquee]').forEach((track) => {
+    const dir = track.getAttribute('data-bg-marquee');
+    const duration = Number(track.getAttribute('data-duration')) || 42;
+    const fromX = dir === 'right' ? -50 : 0;
+    const toX = dir === 'right' ? 0 : -50;
+    const tween = gsap.fromTo(
+      track,
+      { xPercent: fromX },
+      { xPercent: toX, duration, ease: 'none', repeat: -1, force3D: true }
+    );
+    const host = track.closest('section') || track;
+    bgMarquees.push({ tween, host, inView: true });
+  });
+
+  if (bgMarquees.length) {
+    const syncBgMarquees = () => {
+      bgMarquees.forEach((item) => {
+        if (document.hidden || !item.inView) item.tween.pause();
+        else item.tween.resume();
+      });
+    };
+    document.addEventListener('visibilitychange', syncBgMarquees);
+
+    if ('IntersectionObserver' in window) {
+      const hosts = Array.from(new Set(bgMarquees.map((item) => item.host)));
+      const bgObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          bgMarquees.forEach((item) => {
+            if (item.host === entry.target) item.inView = entry.isIntersecting;
+          });
+        });
+        syncBgMarquees();
+      }, { threshold: 0.02 });
+      hosts.forEach((host) => bgObserver.observe(host));
+    }
+  }
+
   let resizeTimer = null;
   const scheduleRefresh = () => {
     clearTimeout(resizeTimer);

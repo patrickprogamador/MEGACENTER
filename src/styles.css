@@ -530,11 +530,82 @@ input, select, textarea { font-size: 1rem; }
   overflow: hidden;
 }
 
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.hero-bg-tracks {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.bg-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.bg-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 10px;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .bg-marquee-track { gap: 14px; }
+}
+
+.hero-bg-item {
+  flex: 0 0 auto;
+  width: clamp(114px, 31vw, 190px);
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.bg-marquee-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.42;
+  filter: saturate(0.85);
+  display: block;
+}
+
+.hero-bg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(253, 251, 247, 0.90) 0%,
+    rgba(253, 251, 247, 0.68) 46%,
+    rgba(253, 251, 247, 0.78) 76%,
+    var(--surface-light) 100%
+  );
+}
+
 .hero-aura-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .aura-amber-primary {
@@ -1085,7 +1156,50 @@ input, select, textarea { font-size: 1rem; }
 
 .journey-container { position: relative; z-index: 2; }
 .journey-band { display: flex; flex-direction: column; gap: 10px; }
-.milestone-readout { display: inline-flex; align-items: baseline; gap: 12px; }
+.milestone-stage {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 42px) 0;
+  width: 100%;
+}
+.journey-bg-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.journey-bg-tracks {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.journey-bg-item {
+  flex: 0 0 auto;
+  width: clamp(96px, 26vw, 152px);
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.journey-bg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--surface-light) 0%,
+    rgba(253, 251, 247, 0.88) 26%,
+    rgba(253, 251, 247, 0.88) 74%,
+    var(--surface-light) 100%
+  );
+}
+.milestone-readout { position: relative; z-index: 2; display: inline-flex; align-items: baseline; gap: 12px; }
 .milestone-number {
   font-size: clamp(2.25rem, 6vw, 3.5rem);
   font-weight: 600;
@@ -1603,6 +1717,7 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
   .btn-sweep, .shiny-sweep { animation: none !important; opacity: 0 !important; display: none; }
+  .bg-marquee-track { will-change: auto; }
   .site-header, .mobile-drawer, .card-photo, .btn-primary, .btn-card-cta, .btn-nav-cta, .wa-float-btn {
     transition: none !important;
   }
