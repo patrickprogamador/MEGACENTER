@@ -145,6 +145,13 @@ input, select, textarea { font-size: 1rem; }
   .nav-toggle { width: 40px; }
 }
 
+@media (max-width: 359px) {
+  .brand-link { gap: 6px; padding-right: 0; }
+  .header-actions { gap: 2px; }
+  .btn-nav-cta { padding: 0 10px; }
+  .nav-toggle { width: 36px; }
+}
+
 .brand-link {
   display: inline-flex;
   align-items: center;
@@ -165,7 +172,7 @@ input, select, textarea { font-size: 1rem; }
 }
 
 .brand-text {
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -268,7 +275,7 @@ input, select, textarea { font-size: 1rem; }
 @media (min-width: 900px) {
   .site-header { padding-top: 16px; }
   .header-inner { height: 60px; padding: 8px 10px 8px 22px; }
-  .brand-text { font-size: 0.95rem; }
+  .brand-text { font-size: 1.0625rem; }
   .nav-desktop { display: flex; }
   .btn-nav-cta { height: 44px; padding: 0 20px; font-size: 0.9rem; }
   .nav-toggle { display: none; }
@@ -312,7 +319,7 @@ input, select, textarea { font-size: 1rem; }
 }
 
 .drawer-brand {
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--red-core);
@@ -690,10 +697,12 @@ input, select, textarea { font-size: 1rem; }
 
 .hero-identity-line {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 10px;
   margin: 0 0 12px;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--ink-dark);
@@ -1421,7 +1430,7 @@ input, select, textarea { font-size: 1rem; }
   padding-top: 24px;
   border-top: 1px solid rgba(255, 195, 1, 0.2);
 }
-.footer-brand-name { margin: 0; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.01em; color: var(--amber-core); }
+.footer-brand-name { margin: 0; font-size: 1.0625rem; font-weight: 600; letter-spacing: 0.01em; color: var(--amber-core); }
 .footer-links { margin: 0; font-size: 0.875rem; color: var(--ink-light-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .footer-col-info { display: flex; flex-direction: column; gap: 6px; }
 .footer-link { color: var(--ink-light); font-weight: 600; padding: 6px 0; transition: color 0.2s ease; }
